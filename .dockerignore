@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+.env
+logs/*.log
+weather_dbt/target/
+weather_dbt/dbt_packages/

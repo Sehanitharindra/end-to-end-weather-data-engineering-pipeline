@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: weather_summary
+    description: "Summary model for weather data"
+
+    columns:
+      - name: day
+        description: "Weather measurement day"
+        data_tests:
+          - not_null
+
+      - name: average_temperature
+        description: "Average temperature in Celsius"
+        data_tests:
+          - not_null
+
+      - name: average_humidity
+        description: "Average relative humidity percentage"
+        data_tests:
+          - not_null
+
+      - name: average_wind_speed
+        description: "Average wind speed in km/h"
+        data_tests:
+          - not_null
+      - name: total_measurements
+        description: "Total number of weather measurements"
+        data_tests:
+          - not_null
+  - name: current_weather
+    description: "Current weather data"
+
+    columns:
+      - name: created_at
+        description: "Weather measurement created timestamp"
+        data_tests:
+          - not_null
+          - unique
+
+      - name: temperature_c
+        description: "Temperature in Celsius"
+        data_tests:
+          - not_null
+          
+      - name: temperature_f
+        description: "Temperature in Fahrenheit"
+        data_tests:
+          - not_null
+
+      - name: humidity_percent
+        description: "Relative humidity percentage"
+        data_tests:
+          - not_null
+
+      - name: wind_speed_kmh
+        description: "Wind speed in km/h"
+        data_tests:
+          - not_null

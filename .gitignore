@@ -1,0 +1,71 @@
+# Virtual environment
+venv/
+
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Logs
+logs/
+*.log
+
+# Data
+data/
+
+# dbt generated files
+weather_dbt/target/
+weather_dbt/logs/
+weather_dbt/dbt_packages/
+
+# IDE
+.vscode/
+.idea/
+
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Airflow generated files
+airflow/logs/
+airflow/airflow.cfg
+airflow/airflow.db
+airflow/standalone_admin_password.txt
+airflow/simple_auth_manager_passwords.json.generated
+airflow/webserver_config.py
+
+# dbt generated files
+weather_dbt/target/
+weather_dbt/logs/
+weather_dbt/dbt_packages/
+weather_dbt/profiles.yml
+weather_dbt/.user.yml
+
+# PostgreSQL data
+postgres_data/
+pgdata/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+src/__pycache__/extract.cpython-313.pyc

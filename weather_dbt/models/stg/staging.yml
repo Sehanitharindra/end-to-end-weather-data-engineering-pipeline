@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_weather
+    description: "Staging model for weather data"
+
+    columns:
+      - name: created_at
+        description: "Weather measurement timestamp"
+        data_tests:
+          - not_null
+          - unique
+
+      - name: temperature_c
+        description: "Temperature in Celsius"
+        data_tests:
+          - not_null
+
+      - name: humidity_percent
+        description: "Relative humidity percentage"
+        data_tests:
+          - not_null
+
+      - name: wind_speed_kmh
+        description: "Wind speed in km/h"
+        data_tests:
+          - not_null

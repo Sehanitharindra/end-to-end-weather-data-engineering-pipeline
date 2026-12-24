@@ -1,0 +1,54 @@
+
+services:
+  airflow:
+    build: .
+    image: weather-pipeline:latest
+
+    volumes:
+      - ./airflow:/opt/airflow
+      - ./src:/opt/airflow/src
+      - ./weather_dbt:/opt/airflow/weather_dbt
+
+    environment:
+      API_URL: "https://archive-api.open-meteo.com/v1/archive?latitude=65.0121&longitude=25.4651&start_date=2024-01-01&end_date=2024-12-31&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m"
+      LATITUDE: "65.0121"
+      LONGITUDE: "25.4651"
+
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: weather_db
+      DB_USER: postgres
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+
+    ports:
+      - "8080:8080"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    command: airflow standalone
+
+  postgres:
+    image: postgres:16
+    container_name: weather-postgres
+
+    environment:
+      POSTGRES_DB: weather_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d weather_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
