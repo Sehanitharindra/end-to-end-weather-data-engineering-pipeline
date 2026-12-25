@@ -51,8 +51,7 @@ The project demonstrates core data engineering practices, including API ingestio
 
              Docker / Docker Compose
 
----
----
+```
 
 ## Project Objectives
 
