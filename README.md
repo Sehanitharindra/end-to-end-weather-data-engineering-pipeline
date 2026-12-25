@@ -110,6 +110,16 @@ Open-Meteo provides weather data through a REST API and does not require an API 
 ```text
 weather-data-pipeline/
 │
+├── airflow/
+│   ├── dags/
+│   │   └── pipeline.py
+│   │
+│   ├── logs/
+│   │   └── ...
+│   │
+│   └── plugins/
+│       └── ...
+│
 ├── data/
 │   └── ...
 │
@@ -117,6 +127,7 @@ weather-data-pipeline/
 │   └── ...
 │
 ├── src/
+│   ├── __init__.py
 │   ├── config.py
 │   ├── extract.py
 │   ├── transform.py
@@ -136,8 +147,8 @@ weather-data-pipeline/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
-```
 
+```
 ---
 
 ## Author
